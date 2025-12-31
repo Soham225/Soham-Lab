@@ -1,0 +1,14 @@
+export function FormatRelativeTime(date: Date) {
+  const now = new Date();
+  const diffInDays = Math.floor(
+    (now.getTime() - new Date(date).getTime()) / (1000 * 60 * 60 * 24)
+  );
+
+  if (diffInDays === 0) {
+    return "Uploaded Today";
+  } else if (diffInDays === 1) {
+    return "Uploaded 1 Day Ago";
+  } else {
+    return `Uploaded ${diffInDays} Days Ago`;
+  }
+}
